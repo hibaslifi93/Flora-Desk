@@ -545,3 +545,31 @@ footer p {
     color: var(--vert-pastel);
     margin-top: 5px;
 }
+.bouton-menu {
+    display: none;
+    background-color: transparent;
+    border: none;
+    padding: 8px;
+    cursor: pointer;
+}
+
+.bouton-menu span {
+    display: block;
+    width: 27px;
+    height: 3px;
+    background-color: var(--blanc);
+    margin: 5px 0;
+    border-radius: 2px;
+}
+
+.logo img {
+    width: 150px;
+    height: 100px;
+    object-fit: contain;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
