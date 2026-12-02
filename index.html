@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fr ">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -54,6 +54,89 @@
                 </article>
             </div>
         </section>
-    </main>
-</body>
-</html>
+        <section id="meteo" class="meteo">
+            <h2>Météo de la pépinière</h2>
+            <p class="description">
+                Consultez les conditions météorologiques de votre ville
+            </p>
+            <form id="formulaire-meteo">   
+                <div class="champ-ville">
+                    <label for="ville">Ville de la pépinière</label>
+                    <input type="text"
+                    id="ville"
+                list="villes"
+                           placeholder="Ex : Safi"
+                           required>
+
+                    <datalist id="villes">
+                        <option value="Safi">
+                        <option value="Youssoufia">
+                        <option value="Rabat">
+                        <option value="Casablanca">
+                        <option value="Marrakech">
+                        <option value="Agadir">
+                        <option value="Meknès">
+                        <option value="Nador">
+                        <option value="Berkane">
+                    </datalist>
+
+                </div>
+
+                <button type="submit" class="bouton">
+                    Consulter la météo
+                </button>
+
+            </form>
+
+            <p id="chargement-meteo"
+               class="chargement"
+               role="status"
+               hidden>
+                Chargement de la météo...
+            </p>
+
+            <p id="erreur-meteo"
+               class="erreur"
+               role="alert"
+               hidden>
+            </p>
+
+            <div class="resultats-meteo" aria-live="polite">
+
+                <article class="carte-meteo">
+
+                    <p>Température</p>
+
+                    <h3 id="temperature">-- °C</h3>
+
+                </article>
+
+                <article class="carte-meteo">
+
+                    <p>Vitesse du vent</p>
+
+                    <h3 id="vent">-- km/h</h3>
+
+                </article>
+
+                <article class="carte-meteo">
+
+                    <p>Précipitations</p>
+
+                    <h3 id="precipitations">-- mm</h3>
+
+                </article>
+
+            </div>
+
+            <div class="conseil">
+
+                <h3>Conseil d'entretien</h3>
+
+                <p id="conseil-meteo" aria-live="polite">
+                    Sélectionnez une ville pour obtenir un conseil.
+                </p>
+
+            </div>
+
+        </section>
