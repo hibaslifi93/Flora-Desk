@@ -17,4 +17,45 @@ navigation.querySelectorAll("a").forEach(function(lien){
 });
 
 });
+let afficherTout = false;
+function afficherPlantes(liste) {
 
+    let conteneur = document.getElementById("liste-plantes");
+
+    let modele = document.getElementById("modele-plante");
+
+    conteneur.innerHTML = "";
+let plantesVisibles;
+
+if (afficherTout === true) {
+    plantesVisibles = liste;
+} else {
+    plantesVisibles = liste.slice(0, 4);
+}
+
+document.getElementById("bouton-plus").hidden = liste.length <= 4;
+
+plantesVisibles.forEach(function(plante) {
+
+        let carte = modele.content.cloneNode(true);
+
+        carte.querySelector(".nom-plante").textContent = plante.name;
+
+        carte.querySelector(".nom-scientifique").textContent = plante.scientificName;
+
+        carte.querySelector(".categorie").textContent = plante.category;
+
+        carte.querySelector(".exposition").textContent = plante.exposition;
+
+        carte.querySelector(".quantite").textContent = plante.quantity;
+
+        carte.querySelector(".prix").textContent = plante.price + " DH";
+
+        carte.querySelector(".photo-plante").src = plante.image;
+
+        conteneur.appendChild(carte);
+
+    });
+
+    console.log(conteneur.children.length);
+}

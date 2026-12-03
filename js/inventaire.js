@@ -16,11 +16,10 @@ async function chargerPlantes() {
         plantes = donnees.plants;
 
         console.log(plantes);
+        afficherPlantes(plantes);
 
     } catch (erreur) {
-
-        document.getElementById("erreur-inventaire").textContent =
-            "Impossible de charger les plantes";
+             document.getElementById("erreur-inventaire").textContent = erreur.message;
 
         document.getElementById("erreur-inventaire").hidden = false;
 

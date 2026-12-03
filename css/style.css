@@ -573,3 +573,7 @@ footer p {
     align-items: center;
     gap: 10px;
 }
+.voir-plus {
+    text-align: center;
+    margin-top: 25px;
+}
