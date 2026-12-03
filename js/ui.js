@@ -25,6 +25,17 @@ function afficherPlantes(liste) {
     let modele = document.getElementById("modele-plante");
 
     conteneur.innerHTML = "";
+     let listeVide = document.getElementById("liste-vide");
+
+if (liste.length === 0) {
+
+    listeVide.hidden = false;
+
+} else {
+
+    listeVide.hidden = true;
+
+}
 let plantesVisibles;
 
 if (afficherTout === true) {

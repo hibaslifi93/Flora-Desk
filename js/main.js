@@ -16,7 +16,12 @@ boutonPlus.addEventListener("click", function() {
         boutonPlus.textContent = "Voir plus de plantes";
 
     }
-
-    afficherPlantes(plantes);
+filtrerPlantes();
 
 });
+document.getElementById("recherche")
+    .addEventListener("input", filtrerPlantes);
+    document.getElementById("filtre-categorie")
+    .addEventListener("change", filtrerPlantes);
+    document.getElementById("tri")
+    .addEventListener("change", filtrerPlantes);
