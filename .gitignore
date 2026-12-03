@@ -1,0 +1,44 @@
+# Fichiers du système d’exploitation
+.DS_Store
+._*
+Thumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+
+# Réglages locaux des éditeurs
+.idea/
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.example.json
+*.sublime-workspace
+
+# Fichiers temporaires et sauvegardes
+*.swp
+*.swo
+*~
+*.tmp
+*.bak
+
+# Journaux
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Variables d’environnement locales
+.env
+.env.*
+!.env.example
+
+# Dépendances et caches si des outils sont ajoutés
+node_modules/
+.npm/
+.cache/
+.parcel-cache/
+.vite/
+coverage/
+
+# Conserver dans Git : index.html, plants.json, CSS, JavaScript,
+# images, captures d’écran, README et fichiers de verrouillage des dépendances.
+# Ne pas ignorer dist/ par défaut : ce dossier peut servir au déploiement.
