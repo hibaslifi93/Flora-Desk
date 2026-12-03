@@ -17,6 +17,7 @@ async function chargerPlantes() {
 
         console.log(plantes);
         afficherPlantes(plantes);
+        calculerStatistiques();
 
     } catch (erreur) {
              document.getElementById("erreur-inventaire").textContent = erreur.message;

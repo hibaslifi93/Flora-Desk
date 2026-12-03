@@ -59,3 +59,22 @@ plantesVisibles.forEach(function(plante) {
 
     console.log(conteneur.children.length);
 }
+function calculerStatistiques() {
+
+    let references = plantes.length;
+
+    let quantite = plantes.reduce(function(acc, plante) {
+        return acc + plante.quantity;
+    }, 0);
+
+    let valeur = plantes.reduce(function(acc, plante) {
+        return acc + plante.quantity * plante.price;
+    }, 0);
+
+    document.getElementById("total-references").textContent = references;
+
+    document.getElementById("total-quantite").textContent = quantite;
+
+    document.getElementById("total-valeur").textContent = valeur + " DH";
+
+}
