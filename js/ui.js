@@ -63,6 +63,13 @@ plantesVisibles.forEach(function(plante) {
         carte.querySelector(".prix").textContent = plante.price + " DH";
 
         carte.querySelector(".photo-plante").src = plante.image;
+        let boutonSupprimer = carte.querySelector(".supprimer");
+
+  boutonSupprimer.addEventListener("click", function() {
+
+    supprimerPlante(plante.id);
+
+});
 
         conteneur.appendChild(carte);
 
@@ -89,3 +96,4 @@ function calculerStatistiques() {
     document.getElementById("total-valeur").textContent = valeur + " DH";
 
 }
+

@@ -132,3 +132,22 @@ function ajouterPlante(event) {
         "Plante ajoutée avec succès";
 
 }
+function supprimerPlante(id) {
+
+    let confirmation = confirm("Voulez-vous supprimer cette plante ?");
+
+    if (confirmation === true) {
+
+        plantes = plantes.filter(function(plante) {
+
+            return plante.id !== id;
+
+        });
+
+        filtrerPlantes();
+
+        calculerStatistiques();
+
+    }
+
+}
