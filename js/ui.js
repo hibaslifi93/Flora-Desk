@@ -38,7 +38,7 @@ if (liste.length === 0) {
 }
 let plantesVisibles;
 
-if (afficherTout === true) {c
+if (afficherTout === true) {
     plantesVisibles = liste;
 } else {
     plantesVisibles = liste.slice(0, 4);
@@ -61,8 +61,14 @@ plantesVisibles.forEach(function(plante) {
         carte.querySelector(".quantite").textContent = plante.quantity;
 
         carte.querySelector(".prix").textContent = plante.price + " DH";
+               let photo = carte.querySelector(".photo-plante");
 
-        carte.querySelector(".photo-plante").src = plante.image;
+            if (plante.image && plante.image.trim() !== "") {
+               photo.src = plante.image;
+                photo.alt = plante.name;
+            } else {
+                photo.hidden = true;
+           }
            let badge = carte.querySelector(".stock-critique");
 
                  if (plante.quantity <= 5) {
@@ -90,7 +96,7 @@ plantesVisibles.forEach(function(plante) {
 
     });
 
-    console.log(conteneur.children.length);
+   
 }
 function calculerStatistiques() {
 

@@ -99,6 +99,7 @@ if (tri === "nom-asc") {
 function ajouterPlante(event) {
 
     event.preventDefault();
+     
     if (validerFormulaire() === false) {
     return;
 }
@@ -135,6 +136,10 @@ if (id === "") {
         return p.id === id;
 
     });
+    if (!anciennePlante) {
+    alert("Plante introuvable");
+    return;
+}
 
     anciennePlante.name = nouvellePlante.name;
 
