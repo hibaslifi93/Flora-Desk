@@ -34,5 +34,18 @@ document.getElementById("recherche")
 
         document.getElementById("titre-formulaire").textContent =
             "Ajouter une plante";
+            let erreurs = document.querySelectorAll("#formulaire-plante .erreur");
+
+  erreurs.forEach(function(erreur) {
+    erreur.textContent = "";
+  });
+
+   let champs = document.querySelectorAll("#formulaire-plante [aria-invalid]");
+
+  champs.forEach(function(champ) {
+    champ.setAttribute("aria-invalid", "false");
+});
 
     });
+    document.getElementById("formulaire-plante")
+    .addEventListener("input", validerFormulaire);

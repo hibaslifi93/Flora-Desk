@@ -99,6 +99,9 @@ if (tri === "nom-asc") {
 function ajouterPlante(event) {
 
     event.preventDefault();
+    if (validerFormulaire() === false) {
+    return;
+}
 
     let nouvellePlante = {
 
@@ -114,7 +117,7 @@ function ajouterPlante(event) {
 
         quantity: Number(document.getElementById("quantite").value),
 
-        price: Number(document.getElementById("prix").value),
+        price: Number(document.getElementById("prix").value.replace(",", ".")),
 
         image: document.getElementById("image").value
 
