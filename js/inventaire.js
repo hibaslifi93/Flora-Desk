@@ -119,8 +119,35 @@ function ajouterPlante(event) {
         image: document.getElementById("image").value
 
     };
+     let id = document.getElementById("identifiant-plante").value;
+
+if (id === "") {
 
     plantes.push(nouvellePlante);
+
+} else {
+
+    let anciennePlante = plantes.find(function(p) {
+
+        return p.id === id;
+
+    });
+
+    anciennePlante.name = nouvellePlante.name;
+
+    anciennePlante.scientificName = nouvellePlante.scientificName;
+
+    anciennePlante.category = nouvellePlante.category;
+
+    anciennePlante.exposition = nouvellePlante.exposition;
+
+    anciennePlante.quantity = nouvellePlante.quantity;
+
+    anciennePlante.price = nouvellePlante.price;
+
+    anciennePlante.image = nouvellePlante.image;
+
+}
 
     filtrerPlantes();
 
@@ -129,7 +156,7 @@ function ajouterPlante(event) {
     document.getElementById("formulaire-plante").reset();
 
     document.getElementById("message-formulaire").textContent =
-        "Plante ajoutée avec succès";
+        "Plante enregistrée avec succès";
 
 }
 function supprimerPlante(id) {
@@ -149,5 +176,35 @@ function supprimerPlante(id) {
         calculerStatistiques();
 
     }
+
+}
+function modifierPlante(id) {
+
+    let plante = plantes.find(function(p) {
+
+        return p.id === id;
+
+    });
+
+    document.getElementById("identifiant-plante").value = plante.id;
+
+    document.getElementById("nom").value = plante.name;
+
+    document.getElementById("nom-scientifique").value = plante.scientificName;
+
+    document.getElementById("categorie").value = plante.category;
+
+    document.getElementById("exposition").value = plante.exposition;
+
+    document.getElementById("quantite").value = plante.quantity;
+
+    document.getElementById("prix").value = plante.price;
+
+    document.getElementById("image").value = plante.image;
+
+    document.getElementById("titre-formulaire").textContent =
+        "Modifier une plante";
+
+    document.getElementById("ajout").scrollIntoView();
 
 }

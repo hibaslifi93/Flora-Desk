@@ -63,13 +63,28 @@ plantesVisibles.forEach(function(plante) {
         carte.querySelector(".prix").textContent = plante.price + " DH";
 
         carte.querySelector(".photo-plante").src = plante.image;
+           let badge = carte.querySelector(".stock-critique");
+
+                 if (plante.quantity <= 5) {
+                       badge.hidden = false;
+                } else {
+                 badge.hidden = true;
+              }
         let boutonSupprimer = carte.querySelector(".supprimer");
 
-  boutonSupprimer.addEventListener("click", function() {
+            boutonSupprimer.addEventListener("click", function() {
 
     supprimerPlante(plante.id);
 
 });
+       let boutonModifier = carte.querySelector(".modifier");
+
+          boutonModifier.addEventListener("click", function() {
+
+    modifierPlante(plante.id);
+
+});
+
 
         conteneur.appendChild(carte);
 

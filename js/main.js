@@ -27,3 +27,12 @@ document.getElementById("recherche")
     .addEventListener("change", filtrerPlantes);
     document.getElementById("formulaire-plante")
     .addEventListener("submit", ajouterPlante);
+    document.getElementById("formulaire-plante")
+    .addEventListener("reset", function() {
+
+        document.getElementById("identifiant-plante").value = "";
+
+        document.getElementById("titre-formulaire").textContent =
+            "Ajouter une plante";
+
+    });
