@@ -49,3 +49,5 @@ document.getElementById("recherche")
     });
     document.getElementById("formulaire-plante")
     .addEventListener("input", validerFormulaire);
+    document.getElementById("formulaire-meteo")
+    .addEventListener("submit", afficherMeteo);

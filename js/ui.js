@@ -38,7 +38,7 @@ if (liste.length === 0) {
 }
 let plantesVisibles;
 
-if (afficherTout === true) {
+if (afficherTout === true) {c
     plantesVisibles = liste;
 } else {
     plantesVisibles = liste.slice(0, 4);
