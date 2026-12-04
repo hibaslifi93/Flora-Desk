@@ -2,61 +2,72 @@
 
 ## Description
 
-FloraDesk est une application web qui aide à gérer l'inventaire d'une pépinière. Elle permet de consulter les plantes, de suivre les quantités disponibles et de calculer la valeur du stock en dirhams (DH).
+FloraDesk est une application web permettant de gérer l’inventaire d’une pépinière et de consulter la météo selon une ville.
 
-Ce projet pédagogique utilise HTML, CSS et JavaScript Vanilla, sans framework JavaScript. Il comprend aussi une section météo par ville, prévue pour aider à adapter l'entretien et l'arrosage des plantes.
+Ce projet est développé en HTML, CSS et JavaScript Vanilla, sans framework JavaScript.
 
 ## Fonctionnalités
 
 ### Tableau de bord
 
-- Nombre total de références enregistrées.
-- Quantité totale de plantes en stock.
-- Valeur totale de l'inventaire : somme des quantités multipliées par les prix unitaires.
-- Mise à jour des indicateurs après un ajout, une modification ou une suppression.
+- Affichage du nombre total de références.
+- Calcul de la quantité totale de plantes.
+- Calcul de la valeur totale du stock en dirhams (DH).
+- Mise à jour des indicateurs après chaque ajout, modification ou suppression.
 
-### Inventaire des plantes
+### Gestion de l’inventaire
 
-- Chargement des données initiales depuis `data/plants.json` avec `fetch` et `async/await`.
-- Affichage des plantes sous forme de cartes : nom, nom scientifique, catégorie, exposition, quantité, prix et image.
-- Ajout d'une plante avec un identifiant unique généré par `crypto.randomUUID()`.
-- Modification d'une plante à partir d'un formulaire prérempli.
-- Suppression après confirmation.
-- Badge « Stock critique » lorsque la quantité est inférieure ou égale à 5.
+- Chargement des plantes depuis le fichier `data/plants.json`.
+- Affichage des plantes sous forme de cartes.
+- Ajout d’une plante avec un identifiant unique.
+- Modification d’une plante avec un formulaire prérempli.
+- Suppression d’une plante après confirmation.
+- Affichage du badge « Stock critique » lorsque la quantité est inférieure ou égale à 5.
 - Affichage de quatre plantes au départ, avec un bouton « Voir plus / Voir moins ».
-- Message lorsqu'aucune plante ne correspond à la recherche.
-- Indicateur de chargement et message en cas d'erreur de chargement de l'inventaire.
+- Message de confirmation après l’enregistrement d’une plante, sans rechargement de la page.
 
-### Recherche, filtre et tri
+### Recherche, filtrage et tri
 
-- Recherche dynamique par nom commun ou nom scientifique.
-- Filtre par catégorie.
+- Recherche par nom commun ou scientifique.
+- Filtrage par catégorie.
 - Tri par nom, prix ou quantité, dans les deux sens.
+- Message lorsqu’aucune plante ne correspond à la recherche.
 
-### Formulaire
+### Validation du formulaire
 
-- Validation pendant la saisie et lors de l'enregistrement.
-- Vérification du nom, de la quantité entière positive ou nulle et du prix strictement positif avec des expressions régulières (Regex).
-- Choix obligatoire d'une catégorie et d'une exposition.
-- Nom scientifique et URL de l'image optionnels.
-- Vérification du format de l'URL de l'image lorsqu'elle est renseignée.
-- Messages d'erreur associés aux champs et attributs ARIA pour l'accessibilité.
+- Vérification des champs pendant la saisie et à la soumission.
+- Nom obligatoire.
+- Quantité entière positive ou nulle.
+- Prix strictement positif, avec au maximum deux décimales.
+- Catégorie et exposition obligatoires.
+- Nom scientifique et URL de l’image optionnels.
+- Vérification du format de l’URL lorsqu’une image est renseignée.
+- Messages d’erreur associés aux champs.
 
 ### Météo par ville
 
-Le brief prévoit l'utilisation d'Open-Meteo pour afficher la température, le vent, les informations de pluie et un conseil d'entretien selon la ville saisie. L'interface contient les zones de résultat, de chargement et d'erreur.
+- Recherche d’une ville avec l’API de géocodage Open-Meteo.
+- Récupération de la température, de la vitesse du vent et de la probabilité de pluie.
+- Affichage d’un conseil d’entretien selon les conditions météo.
+- Indicateur de chargement pendant la recherche.
+- Message d’erreur en cas de ville introuvable ou de problème réseau.
 
-**À vérifier dans la version finale :** le bon fonctionnement des requêtes météo. Le contenu de `meteo.js` transmis dans la conversation était une copie du code d'inventaire ; il ne permet donc pas de confirmer l'intégration de l'API.
+### Interface
+
+- Affichage adapté aux ordinateurs et aux mobiles.
+- Menu de navigation avec bouton pour les petits écrans.
+- Labels et attributs ARIA pour faciliter l’utilisation des formulaires.
 
 ## Technologies utilisées
 
-- **HTML5** : structure des pages, formulaires et modèle de carte avec `<template>`.
-- **CSS3** : présentation de l'interface et styles responsive.
-- **JavaScript Vanilla (ES6+)** : événements, manipulation du DOM et gestion des données.
-- **JSON** : stockage des données initiales des plantes.
-- **Fetch API et async/await** : chargement asynchrone des données.
-- **Open-Meteo** : service météo prévu par le brief.
-- **Visual Studio Code et Live Server** : lancement local du projet.
+- **HTML5** : structure de l’interface.
+- **CSS3** : styles et adaptation aux différentes tailles d’écran.
+- **JavaScript Vanilla (ES6+)** : événements, affichage dynamique et gestion des données.
+- **JSON** : données initiales des plantes.
+- **Fetch API et async/await** : chargement des données et requêtes météo.
+- **Regex** : validation des champs.
+- **Open-Meteo** : géocodage et données météo.
+- **Visual Studio Code et Live Server** : développement et lancement local.
 
 ## Structure du projet
 
@@ -76,53 +87,85 @@ FloraDesk/
 ├── data/
 │   └── plants.json
 └── assets/
-    └── images/
-        ├── logo.png
-        └── pepiniere.jpg
+    ├── images/
+    │   ├── logo.png
+    │   └── pepiniere.jpg
+    └── captures/
+        ├── floradesk-desktop.jpeg
+        └── floradesk-mobile.jpeg
 ```
 
 | Fichier | Rôle |
 | --- | --- |
-| `index.html` | Structure de l'interface et formulaires. |
-| `css/style.css` | Styles principaux. |
-| `css/responsive.css` | Adaptation de l'affichage aux différentes tailles d'écran. |
-| `js/main.js` | Démarrage de l'application et branchement des événements. |
-| `js/inventaire.js` | Chargement, recherche, filtrage, tri, ajout, modification et suppression des plantes. |
-| `js/ui.js` | Affichage des cartes, menu et calcul des indicateurs. |
-| `js/validation.js` | Vérification des champs du formulaire. |
-| `js/meteo.js` | Fichier destiné aux requêtes météo et à leurs résultats. |
-| `data/plants.json` | Données initiales, dans un objet contenant un tableau `plants`. |
+| `index.html` | Structure de la page, formulaires et modèle des cartes. |
+| `style.css` | Styles principaux de l’application. |
+| `responsive.css` | Adaptation de l’affichage aux différentes tailles d’écran. |
+| `main.js` | Démarrage de l’application et gestion des événements. |
+| `inventaire.js` | Chargement et gestion des plantes, recherche, filtre et tri. |
+| `ui.js` | Menu, affichage des cartes et calcul des statistiques. |
+| `validation.js` | Validation des champs du formulaire. |
+| `meteo.js` | Recherche des villes, récupération météo et conseils d’entretien. |
+| `plants.json` | Données initiales de l’inventaire. |
 
-## Lancer le projet avec Live Server
+## Lancement avec Live Server
 
 ### Prérequis
 
 - Visual Studio Code.
-- L'extension **Live Server** de Ritwick Dey installée dans VS Code.
+- L’extension **Live Server** de Ritwick Dey.
 - Un navigateur récent.
-- Une connexion Internet pour les requêtes météo et les images hébergées en ligne.
+- Une connexion Internet pour la météo et les images hébergées en ligne.
 
 ### Étapes
 
-1. Récupérer le dossier complet du projet et le décompresser si nécessaire.
-2. Ouvrir Visual Studio Code.
-3. Choisir **Fichier > Ouvrir un dossier**, puis sélectionner le dossier qui contient `index.html`.
+1. Récupérer le dossier complet du projet.
+2. Ouvrir ce dossier dans Visual Studio Code.
+3. Vérifier que le fichier `index.html` se trouve à la racine du dossier.
 4. Faire un clic droit sur `index.html`.
-5. Cliquer sur **Open with Live Server**.
-6. L'application s'ouvre dans le navigateur à l'adresse locale indiquée par Live Server.
+5. Sélectionner **Open with Live Server**.
+6. Consulter l’application dans le navigateur.
 
-Aucune installation de dépendances avec npm n'est nécessaire.
+Aucune installation avec npm n’est nécessaire.
 
-Utiliser Live Server plutôt qu'un double-clic sur `index.html` : le chargement de `plants.json` avec `fetch` nécessite de servir le projet via HTTP.
+Utiliser Live Server pour permettre le chargement du fichier JSON avec `fetch`. L’ouverture directe de `index.html` par double-clic peut bloquer ce chargement.
+
+## Utilisation
+
+1. Consulter les indicateurs du tableau de bord.
+2. Saisir une ville et cliquer sur **Consulter la météo**.
+3. Rechercher, filtrer ou trier les plantes dans l’inventaire.
+4. Remplir le formulaire pour ajouter une plante.
+5. Cliquer sur **Modifier** pour changer les informations d’une plante.
+6. Cliquer sur **Supprimer**, puis confirmer pour retirer une plante.
+
+Les cartes et les statistiques sont mises à jour sans recharger la page.
 
 ## Gestion des données en mémoire
 
-Au démarrage, les plantes sont chargées depuis `data/plants.json` et placées dans le tableau JavaScript `plantes`.
+Les données initiales sont chargées depuis `data/plants.json`, puis conservées dans le tableau JavaScript `plantes`.
 
-Les ajouts, modifications et suppressions restent **uniquement en mémoire pendant l'utilisation de la page**. Ils ne modifient pas le fichier JSON.
+Les ajouts, modifications et suppressions sont effectués uniquement en mémoire. Ils ne modifient pas le fichier JSON.
 
-**Après un rechargement de la page, les changements sont perdus et les données initiales du fichier JSON sont chargées à nouveau.** Le code d'inventaire fourni n'utilise ni base de données ni `localStorage`. La sauvegarde avec `localStorage` est un bonus du brief.
+**Après un rechargement de la page, les changements sont perdus et les données initiales sont chargées à nouveau.**
 
-## Captures d'écran — à compléter
+Cette version ne possède ni base de données ni sauvegarde avec `localStorage`.
+
+qué ci-dessous.
+
+
+## API utilisée
+
+Le projet utilise deux services Open-Meteo :
+
+- Le géocodage pour convertir le nom d’une ville en coordonnées.
+- Les prévisions météo pour récupérer les conditions à ces coordonnées.
+
+## Améliorations possibles
+
+- Sauvegarder l’inventaire avec `localStorage`.
+- Conserver la dernière ville recherchée.
+- Ajouter une image de remplacement lorsqu’une photo est absente.
+- Exporter l’inventaire au format CSV.
+- Ajouter un suivi des dates d’arrosage.
 
 
