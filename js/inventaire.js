@@ -96,3 +96,39 @@ if (tri === "nom-asc") {
     afficherPlantes(resultat);
 
 }
+function ajouterPlante(event) {
+
+    event.preventDefault();
+
+    let nouvellePlante = {
+
+        id: crypto.randomUUID(),
+
+        name: document.getElementById("nom").value,
+
+        scientificName: document.getElementById("nom-scientifique").value,
+
+        category: document.getElementById("categorie").value,
+
+        exposition: document.getElementById("exposition").value,
+
+        quantity: Number(document.getElementById("quantite").value),
+
+        price: Number(document.getElementById("prix").value),
+
+        image: document.getElementById("image").value
+
+    };
+
+    plantes.push(nouvellePlante);
+
+    filtrerPlantes();
+
+    calculerStatistiques();
+
+    document.getElementById("formulaire-plante").reset();
+
+    document.getElementById("message-formulaire").textContent =
+        "Plante ajoutée avec succès";
+
+}

@@ -25,3 +25,5 @@ document.getElementById("recherche")
     .addEventListener("change", filtrerPlantes);
     document.getElementById("tri")
     .addEventListener("change", filtrerPlantes);
+    document.getElementById("formulaire-plante")
+    .addEventListener("submit", ajouterPlante);
