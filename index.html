@@ -3,113 +3,90 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>FloraDEsk</title>
+    <title>FloraDesk</title>
     <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="css/responsive.css">
     <script src="js/inventaire.js" defer></script>
     <script src="js/meteo.js" defer></script>
     <script src="js/ui.js" defer></script>
     <script src="js/validation.js" defer></script>
-    <script src="js/main.js" defer ></script>
+    <script src="js/main.js" defer></script>
 </head>
 <body>
-   <header>
-    <div class="entete">
 
-  <div class="logo">
+    <header>
+        <div class="entete">
+            <div class="logo">
+                <img src="assets/images/logo.png" alt="Logo FloraDesk">
+                <div class="nom-logo">
+                    <h1>FloraDesk</h1>
+                    <p>Gestion de pépinière</p>
+                </div>
+            </div>
 
-    <img src="assets/images/logo.png" alt="Logo FloraDesk">
+            <button type="button" id="bouton-menu" class="bouton-menu" aria-label="Ouvrir le menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
 
-    <div class="nom-logo">
-        <h1>FloraDesk</h1>
-        <p>Gestion de pépinière</p>
-    </div>
+            <nav id="navigation">
+                <a href="#tableau-bord">Tableau de bord</a>
+                <a href="#meteo">Météo</a>
+                <a href="#inventaire">Inventaire</a>
+                <a href="#ajout">Ajouter une plante</a>
+            </nav>
+        </div>
+    </header>
 
-</div>
+    <main class="conteneur">
 
-        <button type="button"
-                id="bouton-menu"
-                class="bouton-menu"
-                aria-label="Ouvrir le menu"
-                aria-expanded="false"
-                aria-controls="navigation">
-
-            <span></span>
-            <span></span>
-            <span></span>
-
-        </button>
-
-        <nav id="navigation" aria-label="Navigation principale">
-
-            <a href="#tableau-bord">Tableau de bord</a>
-            <a href="#meteo">Météo</a>
-            <a href="#inventaire">Inventaire</a>
-            <a href="#ajout">Ajouter une plante</a>
-
-        </nav>
-
-    </div>
-</header>
-    <main  class="conteneur">
         <section class="presentation">
             <div class="texte-presentation">
                 <p class="petit-titre">Votre espace de gestion</p>
-                <h2>cultivons ensemble un avenir plus vert</h2>
+                <h2>Cultivons ensemble un avenir plus vert</h2>
                 <p>
-                    Gérez vos plantes,suivez votre stock
-                     et adaptez vos activités aux conditions météorologiques
+                    Gérez vos plantes, suivez votre stock
+                    et adaptez vos activités aux conditions météorologiques.
                 </p>
-                <a href="#inventaire" class="bouton">
-                    Consulter mon inventaire
-                </a>
+                <a href="#inventaire" class="bouton">Consulter mon inventaire</a>
             </div>
-            <img src="assets/images/pepiniere.jpg" alt="Plantes vertes dans une pépinière">
+            <img src="assets/images/pepiniere.jpg" alt="Pépinière">
         </section>
-       <section id="tableau-bord">
 
-    <h2>Tableau de bord</h2>
+        <section id="tableau-bord">
+            <h2>Tableau de bord</h2>
+            <p class="description">Vue générale de votre inventaire.</p>
 
-    <p class="description">
-        Vue générale de votre inventaire.
-    </p>
+            <div class="statistiques">
+                <article class="carte-statistique">
+                    <p>Total des références</p>
+                    <h3 id="total-references">0</h3>
+                    <span>Espèces enregistrées</span>
+                </article>
 
-    <div class="statistiques" aria-live="polite">
+                <article class="carte-statistique">
+                    <p>Quantité totale</p>
+                    <h3 id="total-quantite">0</h3>
+                    <span>Plantes disponibles</span>
+                </article>
 
-        <article class="carte-statistique">
-            <p>Total des références</p>
-            <h3 id="total-references">0</h3>
-            <span>Espèces enregistrées</span>
-        </article>
+                <article class="carte-statistique">
+                    <p>Valeur de l'inventaire</p>
+                    <h3 id="total-valeur">0 DH</h3>
+                    <span>Valeur financière du stock</span>
+                </article>
+            </div>
+        </section>
 
-        <article class="carte-statistique">
-            <p>Quantité totale</p>
-            <h3 id="total-quantite">0</h3>
-            <span>Plantes disponibles</span>
-        </article>
-
-        <article class="carte-statistique">
-            <p>Valeur de l'inventaire</p>
-            <h3 id="total-valeur">0 DH</h3>
-            <span>Valeur financière du stock</span>
-        </article>
-
-    </div>
-
-</section>
         <section id="meteo" class="meteo">
             <h2>Météo de la pépinière</h2>
-            <p class="description">
-                Consultez les conditions météorologiques de votre ville
-            </p>
-            <form id="formulaire-meteo">   
+            <p class="description">Consultez les conditions météorologiques de votre ville.</p>
+
+            <form id="formulaire-meteo">
                 <div class="champ-ville">
                     <label for="ville">Ville de la pépinière</label>
-                    <input type="text"
-                    id="ville"
-                list="villes"
-                           placeholder="Ex : Safi"
-                           required>
+                    <input type="text" id="ville" list="villes" placeholder="Ex : Safi" required>
 
                     <datalist id="villes">
                         <option value="Safi">
@@ -122,438 +99,184 @@
                         <option value="Nador">
                         <option value="Berkane">
                     </datalist>
-
                 </div>
 
-                <button type="submit" class="bouton">
-                    Consulter la météo
-                </button>
-
+                <button type="submit" class="bouton">Consulter la météo</button>
             </form>
 
-            <p id="chargement-meteo"
-               class="chargement"
-               role="status"
-               hidden>
+            <p id="chargement-meteo" class="chargement" hidden>
                 Chargement de la météo...
             </p>
 
-            <p id="erreur-meteo"
-               class="erreur"
-               role="alert"
-               hidden>
-            </p>
+            <p id="erreur-meteo" class="erreur" hidden></p>
 
-            <div class="resultats-meteo" aria-live="polite">
-
+            <div class="resultats-meteo">
                 <article class="carte-meteo">
-
                     <p>Température</p>
-
                     <h3 id="temperature">-- °C</h3>
-
                 </article>
 
                 <article class="carte-meteo">
-
                     <p>Vitesse du vent</p>
-
                     <h3 id="vent">-- km/h</h3>
-
                 </article>
-            <article class="carte-meteo">
 
-              <p>Probabilité de pluie</p>
-
-              <h3 id="precipitations">-- %</h3>
-
-           </article>
+                <article class="carte-meteo">
+                    <p>Probabilité de pluie</p>
+                    <h3 id="precipitations">-- %</h3>
+                </article>
             </div>
 
             <div class="conseil">
-
                 <h3>Conseil d'entretien</h3>
-
-                <p id="conseil-meteo" aria-live="polite">
-                    Sélectionnez une ville pour obtenir un conseil.
-                </p>
-
+                <p id="conseil-meteo">Sélectionnez une ville pour obtenir un conseil.</p>
             </div>
-
         </section>
-       <section id="inventaire">
+
+        <section id="inventaire">
             <div class="titre-inventaire">
-
                 <div>
-
                     <h2>Inventaire des plantes</h2>
-
-                    <p class="description">
-                        Retrouvez et gérez toutes vos plantes.
-                    </p>
-
+                    <p class="description">Retrouvez et gérez toutes vos plantes.</p>
                 </div>
-
-                <a href="#ajout" class="bouton">
-                    Ajouter une plante
-                </a>
-
+                <a href="#ajout" class="bouton">Ajouter une plante</a>
             </div>
 
             <div class="filtres">
-
                 <div class="champ">
-
                     <label for="recherche">Rechercher</label>
-
-                    <input type="search"
-                           id="recherche"
-                           placeholder="Nom commun ou scientifique">
-
+                    <input type="search" id="recherche" placeholder="Nom commun ou scientifique">
                 </div>
 
                 <div class="champ">
-
                     <label for="filtre-categorie">Catégorie</label>
-
                     <select id="filtre-categorie">
-
-                        <option value="">
-                            Toutes les catégories
-                        </option>
-
-                        <option value="Plante d'intérieur">
-                            Plante d'intérieur
-                        </option>
-
-                        <option value="Aromatique">
-                            Aromatique
-                        </option>
-
-                        <option value="Arbre fruitier">
-                            Arbre fruitier
-                        </option>
-
-                        <option value="Succulente">
-                            Succulente
-                        </option>
-
-                       <option value="Plante ornementale">
-                            Plante ornementale
-                       </option>
-
+                        <option value="">Toutes les catégories</option>
+                        <option value="Plante d'intérieur">Plante d'intérieur</option>
+                        <option value="Aromatique">Aromatique</option>
+                        <option value="Arbre fruitier">Arbre fruitier</option>
+                        <option value="Succulente">Succulente</option>
+                        <option value="Plante ornementale">Plante ornementale</option>
                     </select>
-
                 </div>
 
                 <div class="champ">
-
                     <label for="tri">Trier par</label>
-
                     <select id="tri">
-
                         <option value="">Tri par défaut</option>
-
-                        <option value="nom-asc">
-                            Nom : A-Z
-                        </option>
-
-                        <option value="nom-desc">
-                            Nom : Z-A
-                        </option>
-
-                        <option value="prix-asc">
-                            Prix croissant
-                        </option>
-
-                        <option value="prix-desc">
-                            Prix décroissant
-                        </option>
-
-                        <option value="quantite-asc">
-                            Quantité croissante
-                        </option>
-
-                        <option value="quantite-desc">
-                            Quantité décroissante
-                        </option>
-
+                        <option value="nom-asc">Nom : A-Z</option>
+                        <option value="nom-desc">Nom : Z-A</option>
+                        <option value="prix-asc">Prix croissant</option>
+                        <option value="prix-desc">Prix décroissant</option>
+                        <option value="quantite-asc">Quantité croissante</option>
+                        <option value="quantite-desc">Quantité décroissante</option>
                     </select>
-
                 </div>
-
             </div>
-              <p id="chargement-inventaire"
-               class="chargement"
-               role="status"
-               hidden>
+
+            <p id="chargement-inventaire" class="chargement" hidden>
                 Chargement des plantes...
             </p>
 
-            <p id="erreur-inventaire"
-               class="erreur"
-               role="alert"
-               hidden>
-            </p>
+            <p id="erreur-inventaire" class="erreur" hidden></p>
 
-            <div id="liste-plantes"
-                 class="grille-plantes"
-                 aria-live="polite">
-            </div>
+            <div id="liste-plantes" class="grille-plantes"></div>
+
             <div class="voir-plus">
-             <button type="button" id="bouton-plus" class="bouton">
-             Voir plus de plantes
-             </button>
-             </div>
+                <button type="button" id="bouton-plus" class="bouton">
+                    Voir plus de plantes
+                </button>
+            </div>
+
             <template id="modele-plante">
-
                 <article class="carte-plante">
-
                     <img class="photo-plante" alt="">
 
                     <div class="contenu-carte">
-
                         <span class="etiquette categorie"></span>
-
-                        <span class="etiquette stock-critique" hidden>
-                            Stock critique
-                        </span>
+                        <span class="etiquette stock-critique" hidden>Stock critique</span>
 
                         <h3 class="nom-plante"></h3>
-
                         <p class="nom-scientifique"></p>
-
-                        <p>
-                            Exposition :
-                            <span class="exposition"></span>
-                        </p>
-
-                        <p>
-                            Quantité :
-                            <span class="quantite"></span>
-                        </p>
-
-                        <p>
-                            Prix unitaire :
-                            <strong class="prix"></strong>
-                        </p>
+                        <p>Exposition : <span class="exposition"></span></p>
+                        <p>Quantité : <span class="quantite"></span></p>
+                        <p>Prix unitaire : <strong class="prix"></strong></p>
 
                         <div class="actions">
-
-                            <button type="button"
-                                    class="bouton-secondaire modifier">
-                                Modifier
-                            </button>
-
-                            <button type="button"
-                                    class="bouton-supprimer supprimer">
-                                Supprimer
-                            </button>
-
+                            <button type="button" class="bouton-secondaire modifier">Modifier</button>
+                            <button type="button" class="bouton-supprimer supprimer">Supprimer</button>
                         </div>
-
                     </div>
-
                 </article>
-
             </template>
 
-            <div id="liste-vide"
-                 class="liste-vide"
-                 role="status"
-                 hidden>
-
+            <div id="liste-vide" class="liste-vide" hidden>
                 <h3>Aucune plante trouvée</h3>
-
-                <p>
-                    Ajoutez une plante ou modifiez votre recherche.
-                </p>
-
+                <p>Ajoutez une plante ou modifiez votre recherche.</p>
             </div>
-
         </section>
 
-      
-
-
         <section id="ajout" class="section-formulaire">
-
             <h2 id="titre-formulaire">Ajouter une plante</h2>
-
-            <p class="description">
-                Renseignez les informations de votre nouvelle plante.
-            </p>
+            <p class="description">Renseignez les informations de votre nouvelle plante.</p>
 
             <form id="formulaire-plante" novalidate>
-
                 <input type="hidden" id="identifiant-plante">
 
                 <div class="grille-formulaire">
 
                     <div class="champ">
-
                         <label for="nom">Nom de la plante *</label>
-
-                        <input type="text"
-                               id="nom"
-                               placeholder="Ex : Menthe verte"
-                               aria-describedby="erreur-nom"
-                               aria-invalid="false"
-                               required>
-
-                        <small id="erreur-nom"
-                               class="erreur"
-                               aria-live="polite">
-                        </small>
-
+                        <input type="text" id="nom" placeholder="Ex : Menthe verte" required>
+                        <small id="erreur-nom" class="erreur"></small>
                     </div>
 
                     <div class="champ">
-
-                        <label for="nom-scientifique">
-                            Nom scientifique (optionnel)
-                        </label>
-
-                        <input type="text"
-                               id="nom-scientifique"
-                               placeholder="Ex : Mentha spicata">
-
+                        <label for="nom-scientifique">Nom scientifique (optionnel)</label>
+                        <input type="text" id="nom-scientifique" placeholder="Ex : Mentha spicata">
                     </div>
 
                     <div class="champ">
-
                         <label for="categorie">Catégorie *</label>
-
-                        <select id="categorie"
-                                aria-describedby="erreur-categorie"
-                                aria-invalid="false"
-                                required>
-
-                            <option value="">
-                                Choisir une catégorie
-                            </option>
-
-                            <option value="Plante d'intérieur">
-                                Plante d'intérieur
-                            </option>
-
-                            <option value="Aromatique">
-                                Aromatique
-                            </option>
-
-                            <option value="Arbre fruitier">
-                                Arbre fruitier
-                            </option>
-
-                            <option value="Succulente">
-                                Succulente
-                            </option>
-
-                           <option value="Plante ornementale">
-                              Plante ornementale
-                           </option>
-
+                        <select id="categorie" required>
+                            <option value="">Choisir une catégorie</option>
+                            <option value="Plante d'intérieur">Plante d'intérieur</option>
+                            <option value="Aromatique">Aromatique</option>
+                            <option value="Arbre fruitier">Arbre fruitier</option>
+                            <option value="Succulente">Succulente</option>
+                            <option value="Plante ornementale">Plante ornementale</option>
                         </select>
-
-                        <small id="erreur-categorie"
-                               class="erreur"
-                               aria-live="polite">
-                        </small>
-
+                        <small id="erreur-categorie" class="erreur"></small>
                     </div>
 
                     <div class="champ">
-
                         <label for="exposition">Exposition *</label>
-
-                        <select id="exposition"
-                                aria-describedby="erreur-exposition"
-                                aria-invalid="false"
-                                required>
-
-                            <option value="">
-                                Choisir une exposition
-                            </option>
-
-                            <option value="Plein soleil">
-                                Plein soleil
-                            </option>
-
-                            <option value="Mi-ombre">
-                                Mi-ombre
-                            </option>
-
-                            <option value="Ombre">
-                                Ombre
-                            </option>
-                            <option value="Lumière indirecte">
-                             Lumière indirecte
-                           </option>
-
+                        <select id="exposition" required>
+                            <option value="">Choisir une exposition</option>
+                            <option value="Plein soleil">Plein soleil</option>
+                            <option value="Mi-ombre">Mi-ombre</option>
+                            <option value="Ombre">Ombre</option>
+                            <option value="Lumière indirecte">Lumière indirecte</option>
                         </select>
-
-                        <small id="erreur-exposition"
-                               class="erreur"
-                               aria-live="polite">
-                        </small>
-
+                        <small id="erreur-exposition" class="erreur"></small>
                     </div>
 
                     <div class="champ">
-
                         <label for="quantite">Quantité en stock *</label>
-
-                        <input type="text"
-                               id="quantite"
-                               inputmode="numeric"
-                               placeholder="Ex : 15"
-                               aria-describedby="erreur-quantite"
-                               aria-invalid="false"
-                               required>
-
-                        <small id="erreur-quantite"
-                               class="erreur"
-                               aria-live="polite">
-                        </small>
-
+                        <input type="text" id="quantite" placeholder="Ex : 15" required>
+                        <small id="erreur-quantite" class="erreur"></small>
                     </div>
 
                     <div class="champ">
-
                         <label for="prix">Prix unitaire (DH) *</label>
-
-                        <input type="text"
-                               id="prix"
-                               inputmode="decimal"
-                               placeholder="Ex : 25"
-                               aria-describedby="erreur-prix"
-                               aria-invalid="false"
-                               required>
-
-                        <small id="erreur-prix"
-                               class="erreur"
-                               aria-live="polite">
-                        </small>
-
+                        <input type="text" id="prix" placeholder="Ex : 25" required>
+                        <small id="erreur-prix" class="erreur"></small>
                     </div>
 
                     <div class="champ champ-image">
-
-                        <label for="image">
-                            URL de la photo (optionnel)
-                        </label>
-
-                        <input type="url"
-                               id="image"
-                               placeholder="https://exemple.com/plante.jpg"
-                               aria-describedby="erreur-image"
-                               aria-invalid="false">
-
-                        <small id="erreur-image"
-                               class="erreur"
-                               aria-live="polite">
-                        </small>
-
+                        <label for="image">URL de la photo (optionnel)</label>
+                        <input type="url" id="image" placeholder="https://exemple.com/plante.jpg">
+                        <small id="erreur-image" class="erreur"></small>
                     </div>
 
                 </div>
@@ -561,39 +284,24 @@
                 <p class="description">* Champs obligatoires</p>
 
                 <div class="actions">
-
-                    <button type="submit"
-                            id="bouton-enregistrer"
-                            class="bouton">
+                    <button type="submit" id="bouton-enregistrer" class="bouton">
                         Enregistrer la plante
                     </button>
 
-                    <button type="reset" class="bouton-secondaire">
-                        Annuler
-                    </button>
-
+                    <button type="reset" class="bouton-secondaire">Annuler</button>
                 </div>
 
-                <p id="message-formulaire" role="status"></p>
-
+                <p id="message-formulaire"></p>
             </form>
-
         </section>
- </main>
 
-
- 
+    </main>
 
     <footer>
-
         <h3>FloraDesk</h3>
-
         <p>Gestion de pépinière et météo agricole</p>
-
         <p>© 2026 FloraDesk - Tous droits réservés.</p>
-
     </footer>
-
 
 </body>
 </html>

@@ -1,51 +1,27 @@
 function verifierChamp(id, condition, message) {
-
-    let champ = document.getElementById(id);
-
     let erreur = document.getElementById("erreur-" + id);
 
     if (condition === true) {
-
         erreur.textContent = "";
-
-        champ.setAttribute("aria-invalid", "false");
-
         return true;
-
     } else {
-
         erreur.textContent = message;
-
-        champ.setAttribute("aria-invalid", "true");
-
         return false;
-
     }
-
 }
+
 function validerFormulaire() {
-
     let nom = document.getElementById("nom").value.trim();
-
     let quantite = document.getElementById("quantite").value.trim();
-
     let prix = document.getElementById("prix").value.trim();
-
     let categorie = document.getElementById("categorie").value;
-
     let exposition = document.getElementById("exposition").value;
-
     let image = document.getElementById("image").value.trim();
 
-
     let regexNom = /^[A-Za-zÀ-ÿ '-]{2,}$/;
-
     let regexQuantite = /^\d+$/;
-
     let regexPrix = /^\d+([.,]\d{1,2})?$/;
-
     let regexImage = /^https?:\/\/[^\s/]+\S*$/i;
-
 
     let nomValide = verifierChamp(
         "nom",
@@ -83,8 +59,6 @@ function validerFormulaire() {
         "URL invalide"
     );
 
-
     return nomValide && quantiteValide && prixValide
         && categorieValide && expositionValide && imageValide;
-
 }
